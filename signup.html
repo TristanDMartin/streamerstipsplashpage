@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Notified - Streamer Tips</title>
+  <link rel="icon" type="image/png" href="assets/img/logo2.png">
+  <style>
+    @font-face {
+      font-family: 'Nunito';
+      src: url('assets/Nunito/Nunito-VariableFont_wght.ttf') format('truetype');
+      font-weight: 200 1000;
+      font-style: normal;
+    }
+    
+    @font-face {
+      font-family: 'Nunito';
+      src: url('assets/Nunito/Nunito-Italic-VariableFont_wght.ttf') format('truetype');
+      font-weight: 200 1000;
+      font-style: italic;
+    }
+  </style>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #17112F;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #999;
+      text-decoration: none;
+      margin-bottom: 2rem;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: #fff;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      color: #ccc;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #ccc;
+    }
+
+    .form-group input {
+      padding: 12px 16px;
+      background: #333;
+      border: 1px solid #555;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #8B5CF6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+
+    .form-group input::placeholder {
+      color: #999;
+    }
+
+    .submit-btn {
+      padding: 12px 24px;
+      background: linear-gradient(45deg, #9248d2, #7768df, #1670de, #3c8bd6, #4897d2);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: scale(1.02);
+      box-shadow: 0 5px 15px rgba(146, 72, 210, 0.3);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .success {
+      text-align: center;
+      display: none;
+    }
+
+    .success.show {
+      display: block;
+    }
+
+    .success-icon {
+      font-size: 4rem;
+      color: #10B981;
+      margin-bottom: 1rem;
+    }
+
+    .success h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .success p {
+      color: #ccc;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .back-home-btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(45deg, #9248d2, #7768df, #1670de, #3c8bd6, #4897d2);
+      border: none;
+      border-radius: 25px;
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .back-home-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(146, 72, 210, 0.3);
+    }
+
+    .platform-options {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .platform-option {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .platform-option input[type="radio"] {
+      display: none;
+    }
+
+    .platform-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 12px 16px;
+      background: #333;
+      border: 1px solid #555;
+      border-radius: 8px;
+      color: #ccc;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .platform-option input[type="radio"]:checked + .platform-label {
+      background: linear-gradient(45deg, #9248d2, #7768df, #1670de, #3c8bd6, #4897d2);
+      border-color: #9248d2;
+      color: white;
+      transform: scale(1.02);
+    }
+
+    .platform-label:hover {
+      border-color: #9248d2;
+      color: white;
+    }
+
+    .platform-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Mobile First - Base styles for mobile */
+    @media (max-width: 480px) {
+      body {
+        padding: 1rem;
+      }
+      
+      .container {
+        max-width: 100%;
+      }
+      
+      .back-link {
+        margin-bottom: 1.5rem;
+        font-size: 14px;
+      }
+      
+      .header h1 {
+        font-size: 1.75rem;
+        margin-bottom: 0.5rem;
+      }
+      
+      .header p {
+        font-size: 14px;
+      }
+      
+      .form {
+        gap: 1.25rem;
+      }
+      
+      .form-group label {
+        font-size: 13px;
+      }
+      
+      .form-group input {
+        padding: 10px 14px;
+        font-size: 15px;
+      }
+      
+      .platform-options {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      
+      .platform-label {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      
+      .platform-icon {
+        width: 18px;
+        height: 18px;
+      }
+      
+      .submit-btn {
+        padding: 12px 20px;
+        font-size: 15px;
+        margin-top: 0.75rem;
+      }
+      
+      .success h2 {
+        font-size: 1.5rem;
+      }
+      
+      .success p {
+        font-size: 14px;
+        margin-bottom: 1.5rem;
+      }
+      
+      .back-home-btn {
+        padding: 10px 20px;
+        font-size: 15px;
+      }
+    }
+
+    /* Large Mobile / Small Tablet */
+    @media (min-width: 481px) and (max-width: 768px) {
+      body {
+        padding: 1.5rem;
+      }
+      
+      .container {
+        max-width: 450px;
+      }
+      
+      .header h1 {
+        font-size: 1.875rem;
+      }
+      
+      .platform-options {
+        gap: 0.875rem;
+      }
+      
+      .platform-label {
+        padding: 11px 15px;
+        font-size: 13.5px;
+      }
+      
+      .platform-icon {
+        width: 19px;
+        height: 19px;
+      }
+      
+      .submit-btn {
+        padding: 12px 22px;
+        font-size: 16px;
+      }
+      
+      .success h2 {
+        font-size: 1.75rem;
+      }
+      
+      .back-home-btn {
+        padding: 11px 22px;
+        font-size: 16px;
+      }
+    }
+
+    /* Tablet */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .container {
+        max-width: 500px;
+      }
+      
+      .header h1 {
+        font-size: 2.25rem;
+      }
+      
+      .form {
+        gap: 1.75rem;
+      }
+      
+      .form-group input {
+        padding: 13px 17px;
+        font-size: 16px;
+      }
+      
+      .platform-label {
+        padding: 13px 17px;
+        font-size: 14px;
+      }
+      
+      .submit-btn {
+        padding: 13px 25px;
+        font-size: 17px;
+      }
+      
+      .success h2 {
+        font-size: 2.25rem;
+      }
+      
+      .back-home-btn {
+        padding: 13px 25px;
+        font-size: 17px;
+      }
+    }
+
+    /* Desktop */
+    @media (min-width: 1025px) and (max-width: 1440px) {
+      .container {
+        max-width: 550px;
+      }
+      
+      .header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .form {
+        gap: 2rem;
+      }
+      
+      .form-group input {
+        padding: 14px 18px;
+        font-size: 17px;
+      }
+      
+      .platform-label {
+        padding: 14px 18px;
+        font-size: 15px;
+      }
+      
+      .platform-icon {
+        width: 22px;
+        height: 22px;
+      }
+      
+      .submit-btn {
+        padding: 14px 28px;
+        font-size: 18px;
+      }
+      
+      .success h2 {
+        font-size: 2.5rem;
+      }
+      
+      .back-home-btn {
+        padding: 14px 28px;
+        font-size: 18px;
+      }
+    }
+
+    /* Large Desktop */
+    @media (min-width: 1441px) {
+      .container {
+        max-width: 600px;
+      }
+      
+      .header h1 {
+        font-size: 2.75rem;
+      }
+      
+      .form {
+        gap: 2.25rem;
+      }
+      
+      .form-group input {
+        padding: 16px 20px;
+        font-size: 18px;
+      }
+      
+      .platform-label {
+        padding: 16px 20px;
+        font-size: 16px;
+      }
+      
+      .platform-icon {
+        width: 24px;
+        height: 24px;
+      }
+      
+      .submit-btn {
+        padding: 16px 32px;
+        font-size: 19px;
+        margin-top: 1.5rem;
+      }
+      
+      .success h2 {
+        font-size: 3rem;
+      }
+      
+      .success p {
+        font-size: 17px;
+      }
+      
+      .back-home-btn {
+        padding: 16px 32px;
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-container" id="formContainer">
+      <a href="index.html" class="back-link">← Back to Home</a>
+      
+      <div class="header">
+        <h1>Get Notified</h1>
+        <p>Be the first to know when we launch!</p>
+      </div>
+
+      <form class="form" id="signupForm">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            placeholder="Your name"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            placeholder="your@email.com"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="platform">Mobile Platform</label>
+          <div class="platform-options">
+            <label class="platform-option">
+              <input type="radio" name="platform" value="apple" required>
+              <span class="platform-label">
+                <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+                </svg>
+                Apple
+              </span>
+            </label>
+            <label class="platform-option">
+              <input type="radio" name="platform" value="android" required>
+              <span class="platform-label">
+                <svg class="platform-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5976.416.416 0 00-.5976.1521l-2.0223 3.5036C15.5902 8.2432 13.8533 7.8237 12 7.8237s-3.5902.4195-5.2057 1.1256L4.772 5.4454a.416.416 0 00-.5976-.1521.416.416 0 00-.1521.5976L5.8185 9.3214C2.6104 10.5038.6508 13.2637.6508 16.4596v1.046h22.6984v-1.046c0-3.1959-1.9596-5.9558-5.1677-7.1382"/>
+                </svg>
+                Android
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          Notify Me
+        </button>
+      </form>
+    </div>
+
+    <div class="success" id="successMessage">
+      <div class="success-icon">✓</div>
+      <h2>Thank You!</h2>
+      <p>You've been added to our notification list. We'll let you know as soon as we launch!</p>
+      <a href="index.html" class="back-home-btn">Back to Home</a>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const formContainer = document.getElementById('formContainer');
+    const successMessage = document.getElementById('successMessage');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+      
+      try {
+        // Get form data
+        const formData = new FormData(form);
+        const name = formData.get('name');
+        const email = formData.get('email');
+        const platform = formData.get('platform');
+        
+        // Prepare data for Mailchimp
+        const data = {
+          name: name,
+          email: email,
+          platform: platform
+        };
+        
+        // Send data to our backend
+        const response = await fetch('/api/signup', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          // Show success message
+          formContainer.style.display = 'none';
+          successMessage.classList.add('show');
+        } else {
+          throw new Error(result.message);
+        }
+        
+      } catch (error) {
+        console.error('Error submitting form:', error);
+        submitBtn.textContent = 'Error - Try Again';
+        submitBtn.disabled = false;
+        
+        // Show error message to user
+        alert('There was an error submitting your information. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html> 
