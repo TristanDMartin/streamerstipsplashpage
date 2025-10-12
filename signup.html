@@ -547,6 +547,9 @@
     const successMessage = document.getElementById('successMessage');
     const submitBtn = document.getElementById('submitBtn');
 
+    // Use local server endpoint for Mailchimp integration
+    const SIGNUP_ENDPOINT = '/api/signup';
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       
@@ -560,38 +563,27 @@
         const email = formData.get('email');
         const platform = formData.get('platform');
         
-        // Prepare data for Mailchimp
-        const data = {
-          name: name,
-          email: email,
-          platform: platform
-        };
+        const data = { name, email, platform };
         
-        // Send data to our backend
-        const response = await fetch('/api/signup', {
+        const response = await fetch(SIGNUP_ENDPOINT, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data)
         });
         
-        const result = await response.json();
+        const result = await response.json().catch(() => ({ success: false }));
         
         if (result.success) {
-          // Show success message
           formContainer.style.display = 'none';
           successMessage.classList.add('show');
         } else {
-          throw new Error(result.message);
+          throw new Error(result.message || 'Failed to subscribe');
         }
         
       } catch (error) {
         console.error('Error submitting form:', error);
-        submitBtn.textContent = 'Error - Try Again';
+        submitBtn.textContent = 'Notify Me';
         submitBtn.disabled = false;
-        
-        // Show error message to user
         alert('There was an error submitting your information. Please try again.');
       }
     });
