@@ -32,6 +32,17 @@ if (!MAILCHIMP_API_KEY || !MAILCHIMP_AUDIENCE_ID) {
 
 const MAILCHIMP_SERVER_PREFIX = MAILCHIMP_API_KEY.split('-')[1] || 'us7';
 
+// Root endpoint
+app.get('/', (req, res) => {
+  res.json({ 
+    message: 'StreamersTip API Server',
+    endpoints: {
+      health: '/health',
+      signup: 'POST /api/signup'
+    }
+  });
+});
+
 // Health check endpoint
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
